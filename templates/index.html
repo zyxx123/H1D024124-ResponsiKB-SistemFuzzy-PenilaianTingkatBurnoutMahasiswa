@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Fuzzy Burnout Mahasiswa</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ========== BACKGROUND NOISE ========== -->
+  <div class="bg-noise"></div>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <!-- ========== HEADER ========== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/>
+            <path d="M10 25 Q15 12 20 20 Q25 28 30 15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <circle cx="20" cy="20" r="3" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <span class="logo-text">FuzzyBurn</span>
+          <span class="logo-sub">Sistem Penilaian Burnout Mahasiswa</span>
+        </div>
+      </div>
+      <div class="header-badge">Fuzzy Mamdani</div>
+    </div>
+  </header>
+
+  <!-- ========== MAIN ========== -->
+  <main class="main-container">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="hero-tag">Sistem Inferensi Fuzzy</div>
+      <h1 class="hero-title">Ukur Tingkat<br /><em>Burnout</em> Kamu</h1>
+      <p class="hero-desc">
+        Masukkan data keseharianmu, sistem akan menganalisis menggunakan
+        metode <strong>Fuzzy Mamdani</strong> dengan 18 aturan inferensi
+        untuk mengukur risiko burnout secara ilmiah.
+      </p>
+    </section>
+
+    <!-- ========== GRID UTAMA ========== -->
+    <div class="app-grid">
+
+      <!-- PANEL KIRI: INPUT -->
+      <section class="panel panel-input" id="panel-input">
+        <div class="panel-header">
+          <h2 class="panel-title">Parameter Input</h2>
+          <span class="panel-hint">Geser slider untuk mengatur nilai (0–10)</span>
+        </div>
+
+        <!-- SLIDER: JAM TIDUR -->
+        <div class="slider-group" data-var="tidur">
+          <div class="slider-meta">
+            <div class="slider-label">
+              <div class="slider-icon">🌙</div>
+              <div>
+                <span class="slider-name">Jam Tidur</span>
+                <span class="slider-desc">Rata-rata jam tidur per malam</span>
+              </div>
+            </div>
+            <div class="slider-value-wrap">
+              <span class="slider-value" id="val-tidur">5</span>
+              <span class="slider-unit">/10</span>
+            </div>
+          </div>
+          <div class="slider-track-wrap">
+            <input type="range" class="slider" id="slider-tidur"
+              name="tidur" min="0" max="10" step="0.1" value="5" />
+            <div class="slider-labels">
+              <span>Sangat Kurang</span><span>Cukup</span><span>Sangat Cukup</span>
+            </div>
+          </div>
+          <div class="fuzzy-bars" id="fuzz-tidur">
+            <div class="fuzz-bar-item">
+              <span>Rendah</span>
+              <div class="fuzz-bar-track"><div class="fuzz-bar-fill" id="fb-tidur-rendah"></div></div>
+              <span class="fuzz-val" id="fv-tidur-rendah">–</span>
+            </div>
+            <div class="fuzz-bar-item">
+              <span>Sedang</span>
+              <div class="fuzz-bar-track"><div class="fuzz-bar-fill" id="fb-tidur-sedang"></div></div>
+              <span class="fuzz-val" id="fv-tidur-sedang">–</span>
+            </div>
+            <div class="fuzz-bar-item">
+              <span>Tinggi</span>
+              <div class="fuzz-bar-track"><div class="fuzz-bar-fill" id="fb-tidur-tinggi"></div></div>
+              <span class="fuzz-val" id="fv-tidur-tinggi">–</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDER: BEBAN TUGAS -->
+        <div class="slider-group" data-var="tugas">
+          <div class="slider-meta">
+            <div class="slider-label">
+              <div class="slider-icon">📚</div>
+              <div>
+                <span class="slider-name">Beban Tugas</span>
+                <span class="slider-desc">Jumlah & kesulitan tugas kuliah</span>
+              </div>
+            </div>
+            <div class="slider-value-wrap">
+              <span class="slider-value" id="val-tugas">5</span>
+              <span class="slider-unit">/10</span>
+            </div>
+          </div>
+          <div class="slider-track-wrap">
+            <input type="range" class="slider" id="slider-tugas"
+              name="tugas" min="0" max="10" step="0.1" value="5" />
+            <div class="slider-labels">
+              <span>Ringan</span><span>Sedang</span><span>Berat</span>
+            </div>
+          </div>
+          <div class="fuzzy-bars" id="fuzz-tugas">
+            <div class="fuzz-bar-item">
+              <span>Rendah</span>
+              <div class="fuzz-bar-track"><div class="fuzz-bar-fill" id="fb-tugas-rendah"></div></div>
+              <span class="fuzz-val" id="fv-tugas-rendah">–</span>
+            </div>
+            <div class="fuzz-bar-item">
+              <span>Sedang</span>
+              <div class="fuzz-bar-track"><div class="fuzz-bar-fill" id="fb-tugas-sedang"></div></div>
+              <span class="fuzz-val" id="fv-tugas-sedang">–</span>
+            </div>
+            <div class="fuzz-bar-item">
+              <span>Tinggi</span>
+              <div class="fuzz-bar-track"><div class="fuzz-bar-fill" id="fb-tugas-tinggi"></div></div>
+              <span class="fuzz-val" id="fv-tugas-tinggi">–</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDER: INTENSITAS BELAJAR -->
+        <div class="slider-group" data-var="belajar">
+          <div class="slider-meta">
+            <div class="slider-label">
+              <div class="slider-icon">🧠</div>
+              <div>
+                <span class="slider-name">Intensitas Belajar</span>
+                <span class="slider-desc">Intensitas kegiatan belajar harian</span>
+              </div>
+            </div>
+            <div class="slider-value-wrap">
+              <span class="slider-value" id="val-belajar">5</span>
+              <span class="slider-unit">/10</span>
+            </div>
+          </div>
+          <div class="slider-track-wrap">
+            <input type="range" class="slider" id="slider-belajar"
+              name="belajar" min="0" max="10" step="0.1" value="5" />
+            <div class="slider-labels">
+              <span>Santai</span><span>Moderat</span><span>Intensif</span>
+            </div>
+          </div>
+          <div class="fuzzy-bars" id="fuzz-belajar">
+            <div class="fuzz-bar-item">
+              <span>Rendah</span>
+              <div class="fuzz-bar-track"><div class="fuzz-bar-fill" id="fb-belajar-rendah"></div></div>
+              <span class="fuzz-val" id="fv-belajar-rendah">–</span>
+            </div>
+            <div class="fuzz-bar-item">
+              <span>Sedang</span>
+              <div class="fuzz-bar-track"><div class="fuzz-bar-fill" id="fb-belajar-sedang"></div></div>
+              <span class="fuzz-val" id="fv-belajar-sedang">–</span>
+            </div>
+            <div class="fuzz-bar-item">
+              <span>Tinggi</span>
+              <div class="fuzz-bar-track"><div class="fuzz-bar-fill" id="fb-belajar-tinggi"></div></div>
+              <span class="fuzz-val" id="fv-belajar-tinggi">–</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDER: WAKTU ISTIRAHAT -->
+        <div class="slider-group" data-var="istirahat">
+          <div class="slider-meta">
+            <div class="slider-label">
+              <div class="slider-icon">☕</div>
+              <div>
+                <span class="slider-name">Waktu Istirahat</span>
+                <span class="slider-desc">Waktu relaksasi & pemulihan</span>
+              </div>
+            </div>
+            <div class="slider-value-wrap">
+              <span class="slider-value" id="val-istirahat">5</span>
+              <span class="slider-unit">/10</span>
+            </div>
+          </div>
+          <div class="slider-track-wrap">
+            <input type="range" class="slider" id="slider-istirahat"
+              name="istirahat" min="0" max="10" step="0.1" value="5" />
+            <div class="slider-labels">
+              <span>Sangat Sedikit</span><span>Cukup</span><span>Banyak</span>
+            </div>
+          </div>
+          <div class="fuzzy-bars" id="fuzz-istirahat">
+            <div class="fuzz-bar-item">
+              <span>Rendah</span>
+              <div class="fuzz-bar-track"><div class="fuzz-bar-fill" id="fb-istirahat-rendah"></div></div>
+              <span class="fuzz-val" id="fv-istirahat-rendah">–</span>
+            </div>
+            <div class="fuzz-bar-item">
+              <span>Sedang</span>
+              <div class="fuzz-bar-track"><div class="fuzz-bar-fill" id="fb-istirahat-sedang"></div></div>
+              <span class="fuzz-val" id="fv-istirahat-sedang">–</span>
+            </div>
+            <div class="fuzz-bar-item">
+              <span>Tinggi</span>
+              <div class="fuzz-bar-track"><div class="fuzz-bar-fill" id="fb-istirahat-tinggi"></div></div>
+              <span class="fuzz-val" id="fv-istirahat-tinggi">–</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOMBOL HITUNG -->
+        <button class="btn-hitung" id="btn-hitung" onclick="hitungBurnout()">
+          <span class="btn-text">Analisis Burnout</span>
+          <span class="btn-icon">→</span>
+          <span class="btn-loader" id="btn-loader"></span>
+        </button>
+      </section>
+
+      <!-- PANEL KANAN: HASIL -->
+      <section class="panel panel-result" id="panel-result">
+
+        <!-- STATE: IDLE -->
+        <div class="result-idle" id="result-idle">
+          <div class="idle-visual">
+            <svg viewBox="0 0 120 120" class="idle-svg">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4" opacity="0.3"/>
+              <circle cx="60" cy="60" r="35" fill="none" stroke="currentColor" stroke-width="2" opacity="0.2"/>
+              <circle cx="60" cy="60" r="8" fill="currentColor" opacity="0.4"/>
+              <path d="M60 10 L60 25 M60 95 L60 110 M10 60 L25 60 M95 60 L110 60" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+            </svg>
+          </div>
+          <p class="idle-text">Atur slider dan klik <strong>Analisis Burnout</strong> untuk memulai</p>
+          <div class="idle-steps">
+            <div class="idle-step"><span>1</span>Fuzzifikasi</div>
+            <div class="idle-step-arrow">→</div>
+            <div class="idle-step"><span>2</span>Inferensi</div>
+            <div class="idle-step-arrow">→</div>
+            <div class="idle-step"><span>3</span>Agregasi</div>
+            <div class="idle-step-arrow">→</div>
+            <div class="idle-step"><span>4</span>Defuzzifikasi</div>
+          </div>
+        </div>
+
+        <!-- STATE: HASIL -->
+        <div class="result-content" id="result-content" style="display:none">
+
+          <!-- Gauge / Progress utama -->
+          <div class="gauge-section">
+            <div class="gauge-wrap">
+              <svg class="gauge-svg" viewBox="0 0 200 120">
+                <!-- Track -->
+                <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="16" stroke-linecap="round"/>
+                <!-- Fill -->
+                <path class="gauge-fill" id="gauge-fill"
+                  d="M 20 100 A 80 80 0 0 1 180 100"
+                  fill="none" stroke="url(#gaugeGrad)" stroke-width="16" stroke-linecap="round"
+                  stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+                <defs>
+                  <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%"   stop-color="#22d3ee"/>
+                    <stop offset="50%"  stop-color="#f59e0b"/>
+                    <stop offset="100%" stop-color="#ef4444"/>
+                  </linearGradient>
+                </defs>
+                <!-- Needle -->
+                <line class="gauge-needle" id="gauge-needle"
+                  x1="100" y1="100" x2="100" y2="30"
+                  stroke="white" stroke-width="2" stroke-linecap="round"
+                  transform="rotate(-90, 100, 100)"/>
+                <!-- Center dot -->
+                <circle cx="100" cy="100" r="6" fill="white" opacity="0.9"/>
+              </svg>
+              <div class="gauge-value">
+                <span class="gauge-num" id="gauge-num">–</span>
+                <span class="gauge-label">/ 100</span>
+              </div>
+            </div>
+
+            <!-- Badge kategori -->
+            <div class="kategori-badge" id="kategori-badge">–</div>
+          </div>
+
+          <!-- Progress bar detail -->
+          <div class="progress-section">
+            <div class="progress-label">
+              <span>Tingkat Burnout</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+              <div class="progress-markers">
+                <div class="pm" style="left:35%"><span>35</span></div>
+                <div class="pm" style="left:65%"><span>65</span></div>
+              </div>
+            </div>
+            <div class="progress-zones">
+              <span class="zone zone-r">Rendah</span>
+              <span class="zone zone-s">Sedang</span>
+              <span class="zone zone-t">Tinggi</span>
+            </div>
+          </div>
+
+          <!-- Penjelasan -->
+          <div class="result-card" id="result-card">
+            <div class="card-icon" id="card-icon">💡</div>
+            <p class="card-text" id="card-text"></p>
+          </div>
+
+          <!-- Detail fuzzy per kategori output -->
+          <div class="alpha-section">
+            <h3 class="section-sub">Aktivasi Rules (Alpha)</h3>
+            <div class="alpha-grid" id="alpha-grid">
+              <div class="alpha-item">
+                <span class="alpha-label">Rendah</span>
+                <div class="alpha-bar-track">
+                  <div class="alpha-bar-fill alpha-r" id="alpha-rendah"></div>
+                </div>
+                <span class="alpha-val" id="av-rendah">–</span>
+              </div>
+              <div class="alpha-item">
+                <span class="alpha-label">Sedang</span>
+                <div class="alpha-bar-track">
+                  <div class="alpha-bar-fill alpha-s" id="alpha-sedang"></div>
+                </div>
+                <span class="alpha-val" id="av-sedang">–</span>
+              </div>
+              <div class="alpha-item">
+                <span class="alpha-label">Tinggi</span>
+                <div class="alpha-bar-track">
+                  <div class="alpha-bar-fill alpha-t" id="alpha-tinggi"></div>
+                </div>
+                <span class="alpha-val" id="av-tinggi">–</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tombol reset -->
+          <button class="btn-reset" onclick="resetForm()">↺ Reset</button>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- INFO SECTION: Tahapan Fuzzy -->
+    <section class="info-section">
+      <h2 class="info-title">Tahapan Fuzzy Mamdani</h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-num">01</div>
+          <h3>Fuzzifikasi</h3>
+          <p>Nilai crisp input (0–10) diubah menjadi derajat keanggotaan (0–1) menggunakan fungsi trapesium dan segitiga yang tersimpan dalam <code>dictionary membership</code>.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-num">02</div>
+          <h3>Inferensi</h3>
+          <p>18 aturan dalam <code>list of dict</code> dievaluasi. Operator <strong>AND = MIN</strong> digunakan untuk menggabungkan kondisi dalam satu rule menjadi nilai alpha.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-num">03</div>
+          <h3>Agregasi</h3>
+          <p>Fungsi keanggotaan output di-clip pada nilai alpha masing-masing rule, lalu digabungkan menggunakan operator <strong>MAX</strong> membentuk area agregasi.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-num">04</div>
+          <h3>Defuzzifikasi</h3>
+          <p>Metode <strong>Centroid (CoG)</strong>: menghitung titik berat area agregasi. Formula: <code>z* = Σ(x·μ) / Σ(μ)</code> untuk mendapatkan nilai crisp 0–100.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p>Sistem Fuzzy Mamdani — Penilaian Burnout Mahasiswa &copy; 2025</p>
+    <p class="footer-note">4 variabel input · 18 aturan fuzzy · Defuzzifikasi centroid</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
